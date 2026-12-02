@@ -1,0 +1,41 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+
+        // Node contains current traversal elem
+        TreeNode node = root;
+
+        while(!stack.isEmpty() || node != null){
+            // Go to the left most
+            while(node != null){
+                stack.push(node);
+                node = node.left;
+            }
+
+            // Print the root
+            node = stack.pop();
+            res.add(node.val);
+
+            // Move to the right subtree
+            node = node.right;
+        }
+
+        return res;
+    }
+}
